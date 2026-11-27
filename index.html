@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Start Your Build — InnerG Studios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#0a1a2f;
+    --navy-2:#0e2440;
+    --navy-3:#14304f;
+    --forest:#1d4d38;
+    --forest-2:#27684c;
+    --gold:#c9a227;
+    --gold-2:#e8c34a;
+    --gold-soft:#f5d76a;
+    --cream:#f8f2e2;
+    --cream-2:#fdfaf1;
+    --paper:#fffdf6;
+    --ink:#12233a;
+    --ink-soft:#44536a;
+    --line:#e3dcc8;
+    --line-dark:rgba(248,242,226,.16);
+    --radius:18px;
+    --shadow:0 18px 50px rgba(6,17,32,.28);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0e2440;
+      --cream-2:#0a1a2f;
+      --ink:#f8f2e2;
+      --ink-soft:#c6cede;
+      --line:rgba(248,242,226,.18);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--navy);
+    color:var(--cream);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:"Bricolage Grotesque","Public Sans",system-ui,sans-serif;letter-spacing:-.01em}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--gold-2);outline-offset:2px;border-radius:6px}
+
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+  header{padding:26px 0 8px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.35rem;line-height:1;color:var(--cream)}
+  .brand-sub{font-size:.82rem;color:#b9c6d8;margin-top:4px;letter-spacing:.02em}
+  .vault{flex:none;filter:drop-shadow(0 4px 14px rgba(201,162,39,.35))}
+
+  .hero{padding:30px 0 8px;text-align:left}
+  .hero h1{font-size:clamp(2.4rem,6.5vw,4.2rem);font-weight:800;line-height:.98;margin:0 0 14px;color:var(--cream)}
+  .hero h1 .gold{color:var(--gold-2)}
+  .hero p{font-size:clamp(1rem,2.4vw,1.18rem);line-height:1.55;color:#d3dce9;max-width:620px;margin:0}
+  .hero p strong{color:var(--cream)}
+
+  .journey{margin:28px 0 26px;background:var(--navy-2);border:1px solid var(--line-dark);border-radius:var(--radius);padding:18px 18px 14px}
+  .journey-title{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2);margin:0 0 14px}
+  .journey-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .jstep{position:relative;background:var(--navy-3);border-radius:12px;padding:14px 14px 12px;min-height:96px}
+  .jstep .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;font-size:.85rem;margin-bottom:8px}
+  .jstep h3{margin:0 0 4px;font-size:.98rem;color:var(--cream)}
+  .jstep p{margin:0;font-size:.83rem;line-height:1.45;color:#b9c6d8}
+  .jstep:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:38px;color:var(--gold-2);font-weight:700;z-index:2}
+
+  .card{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:24px;
+    box-shadow:var(--shadow);
+    padding:clamp(20px,4vw,38px);
+    margin:6px 0 22px;
+  }
+  .progress-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+  .progress-label{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--forest-2)}
+  @media (prefers-color-scheme: dark){ .progress-label{color:var(--gold-2)} }
+  .progress-count{font-size:.85rem;font-weight:600;color:var(--ink-soft)}
+  .progress-track{display:flex;gap:6px;margin-bottom:26px}
+  .seg{flex:1;height:7px;border-radius:99px;background:var(--line);transition:background .3s}
+  .seg.done{background:var(--forest-2)}
+  .seg.now{background:var(--gold)}
+
+  .panel{display:none}
+  .panel.active{display:block;animation:in .28s ease}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){ .panel.active{animation:none} html{scroll-behavior:auto} }
+
+  .q-kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+  .panel h2{font-size:clamp(1.55rem,4.5vw,2.15rem);font-weight:800;margin:0 0 6px;line-height:1.08}
+  .q-help{margin:0 0 20px;color:var(--ink-soft);font-size:.98rem;line-height:1.5}
+  .dream-intro{background:linear-gradient(135deg,#fdf3d3,#eef5ec);border:1px solid var(--gold);border-radius:16px;padding:16px 18px;margin:0 0 20px}
+  @media (prefers-color-scheme: dark){ .dream-intro{background:#1d2f1a;border-color:var(--gold)} }
+  .dream-intro p{margin:0;font-size:.96rem;line-height:1.6;color:var(--ink)}
+  .dream-intro p strong{font-weight:800}
+  .dream-write{margin-top:18px}
+  .dream-write label.field span{font-size:.95rem}
+
+  .options{display:grid;gap:12px}
+  .options.two{grid-template-columns:1fr 1fr}
+  .opt{
+    display:flex;align-items:flex-start;gap:14px;text-align:left;width:100%;
+    background:var(--cream-2);border:2px solid var(--line);border-radius:16px;
+    padding:16px 18px;color:var(--ink);transition:border-color .15s, background .15s, transform .15s;
+  }
+  .opt:hover{border-color:var(--gold)}
+  .opt .mark{
+    flex:none;width:26px;height:26px;margin-top:2px;border-radius:50%;
+    border:2px solid #b9b09a;display:grid;place-items:center;color:transparent;font-size:.85rem;font-weight:800;
+    background:transparent;transition:all .15s;
+  }
+  .opt.multi .mark{border-radius:8px}
+  .opt.selected{border-color:var(--forest-2);background:#eef5ec}
+  @media (prefers-color-scheme: dark){ .opt.selected{background:#123528} }
+  .opt.selected .mark{background:var(--forest-2);border-color:var(--forest-2);color:#fff}
+  .opt .opt-title{display:block;font-weight:700;font-size:1.05rem;line-height:1.25}
+  .opt .opt-desc{display:block;margin-top:3px;font-size:.88rem;line-height:1.45;color:var(--ink-soft)}
+  .opt .price{display:inline-block;margin-top:8px;font-weight:800;color:var(--forest-2);background:#e3efe2;border-radius:99px;padding:3px 11px;font-size:.85rem}
+  @media (prefers-color-scheme: dark){ .opt .price{color:var(--gold-soft);background:#1d4d38} }
+
+  .fields{display:grid;gap:16px}
+  .fields .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  label.field{display:block}
+  label.field span{display:block;font-weight:700;font-size:.92rem;margin-bottom:7px}
+  label.field span em{font-style:normal;font-weight:500;color:var(--ink-soft);font-size:.82rem}
+  input[type="text"],textarea{
+    width:100%;font:inherit;color:var(--ink);background:var(--cream-2);
+    border:2px solid var(--line);border-radius:12px;padding:13px 14px;
+  }
+  input[type="text"]:focus,textarea:focus{border-color:var(--gold);outline:none}
+  textarea{resize:vertical;min-height:96px}
+
+  .err{display:none;margin:14px 0 0;background:#fbeae8;border:1px solid #e5b3ae;color:#7c241c;border-radius:12px;padding:11px 14px;font-size:.92rem;font-weight:600}
+  .err.show{display:block}
+  @media (prefers-color-scheme: dark){ .err{background:#3d1611;border-color:#7c3a30;color:#f3c1ba} }
+
+  .navrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px}
+  .btn{
+    border:none;border-radius:99px;padding:14px 28px;font-weight:700;font-size:1rem;
+    transition:transform .15s, opacity .15s;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-gold{background:var(--gold);color:var(--navy)}
+  .btn-gold:hover{background:var(--gold-2)}
+  .btn-forest{background:var(--forest);color:var(--cream)}
+  .btn-forest:hover{background:var(--forest-2)}
+  .btn-ghost{background:transparent;color:var(--ink-soft);border:2px solid var(--line);padding:12px 22px}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--ink)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+
+  .summary{border:2px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:20px}
+  .summary-row{display:grid;grid-template-columns:190px 1fr;gap:6px 18px;padding:13px 18px;background:var(--cream-2)}
+  .summary-row:nth-child(even){background:var(--paper)}
+  .summary-row dt{font-weight:700;font-size:.86rem;letter-spacing:.04em;text-transform:uppercase;color:var(--forest-2);padding-top:2px}
+  @media (prefers-color-scheme: dark){ .summary-row dt{color:var(--gold-2)} }
+  .summary-row dd{margin:0;font-size:1rem;line-height:1.5}
+  .summary-row dd .missing{color:var(--ink-soft);font-style:italic}
+
+  .next-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 20px}
+  .nstep{background:#eef5ec;border-radius:14px;padding:16px}
+  @media (prefers-color-scheme: dark){ .nstep{background:#123528} }
+  .nstep .n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--forest);color:#fff;font-weight:800;font-size:.8rem;margin-bottom:8px}
+  .nstep h3{margin:0 0 4px;font-size:1rem}
+  .nstep p{margin:0;font-size:.87rem;line-height:1.5;color:var(--ink-soft)}
+
+  .done-banner{display:none;background:var(--forest);color:var(--cream);border-radius:16px;padding:20px 22px;margin-bottom:20px}
+  .done-banner.show{display:block}
+  .done-banner h3{margin:0 0 6px;font-size:1.3rem}
+  .done-banner p{margin:0;font-size:.95rem;line-height:1.55;color:#d8e8dc}
+  .done-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .btn-cream{background:var(--cream);color:var(--navy);text-decoration:none;display:inline-block}
+  .btn-outline-cream{background:transparent;color:var(--cream);border:2px solid rgba(248,242,226,.5);padding:12px 22px;text-decoration:none;display:inline-block}
+
+  .reply-note{background:#eef5ec;border:1px solid var(--forest-2);border-radius:12px;padding:13px 15px;font-size:.92rem;line-height:1.55;color:var(--ink)}
+  @media (prefers-color-scheme: dark){ .reply-note{background:#123528} }
+  .reply-note strong{font-weight:800}
+
+  .send-panel{background:var(--navy-2);color:var(--cream);border:2px solid var(--gold);border-radius:16px;padding:20px 22px;margin:0 0 20px}
+  .send-panel h3{margin:0 0 6px;font-size:1.25rem;color:var(--cream)}
+  .send-panel p{margin:0 0 6px;font-size:.95rem;line-height:1.55;color:#d3dce9}
+  .send-panel p strong{color:var(--cream)}
+  .send-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .btn-send-gold{background:var(--gold);color:var(--navy);text-decoration:none}
+  .btn-send-gold:hover{background:var(--gold-2)}
+  .btn-send-outline{background:transparent;color:var(--cream);border:2px solid rgba(248,242,226,.5);padding:12px 22px;text-decoration:none}
+  .send-note{display:none;margin-top:12px;font-size:.92rem;line-height:1.5;color:var(--gold-soft)}
+  .send-note.show{display:block}
+  .sent-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+  .sent-list li{display:flex;gap:10px;align-items:flex-start;font-size:.93rem;line-height:1.5;color:#d8e8dc}
+  .sent-list .tick{flex:none;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:.78rem;margin-top:1px}
+
+  .info{padding:6px 0 4px}
+  .info h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;margin:0 0 8px;color:var(--cream)}
+  .info .lede{margin:0 0 18px;color:#d3dce9;line-height:1.55;max-width:640px}
+  .path-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .path-card{background:var(--navy-2);border:1px solid var(--line-dark);border-radius:16px;padding:18px}
+  .path-card h3{margin:0 0 6px;font-size:1.08rem;color:var(--cream)}
+  .path-card p{margin:0;font-size:.92rem;line-height:1.55;color:#b9c6d8}
+  .path-card .p-price{display:inline-block;margin-top:10px;font-weight:800;color:var(--navy);background:var(--gold-2);border-radius:99px;padding:3px 11px;font-size:.85rem}
+  .include-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .include-list li{display:flex;gap:12px;align-items:flex-start;background:var(--navy-2);border:1px solid var(--line-dark);border-radius:14px;padding:14px 16px}
+  .include-list .tick{flex:none;width:24px;height:24px;border-radius:50%;background:var(--forest-2);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem;margin-top:1px}
+  .include-list h3{margin:0 0 3px;font-size:1rem;color:var(--cream)}
+  .include-list p{margin:0;font-size:.9rem;line-height:1.5;color:#b9c6d8}
+  .faq details{background:var(--navy-2);border:1px solid var(--line-dark);border-radius:14px;padding:4px 18px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;color:var(--cream);padding:13px 0;font-size:1rem}
+  .faq details p{margin:0 0 14px;color:#b9c6d8;line-height:1.6;font-size:.94rem}
+  .faq a{color:var(--gold-2)}
+  .cta-band{background:var(--forest);border-radius:20px;padding:26px 24px;margin:8px 0 24px;text-align:left}
+  .cta-band h2{margin:0 0 8px;font-size:clamp(1.4rem,4vw,1.9rem);color:var(--cream)}
+  .cta-band p{margin:0 0 16px;color:#d8e8dc;line-height:1.55;max-width:560px}
+  .cta-band a{color:var(--gold-soft);font-weight:700}
+  @media (max-width:720px){ .path-grid{grid-template-columns:1fr} }
+
+  footer{border-top:1px solid var(--line-dark);padding:20px 0 34px;color:#8fa1b8;font-size:.85rem;line-height:1.6}
+  footer .foot-brand{color:var(--cream);font-weight:700}
+
+  @media (max-width:720px){
+    .journey-steps{grid-template-columns:1fr 1fr}
+    .jstep:not(:last-child)::after{display:none}
+    .options.two{grid-template-columns:1fr}
+    .fields .row{grid-template-columns:1fr}
+    .next-steps{grid-template-columns:1fr}
+    .summary-row{grid-template-columns:1fr}
+    .navrow{flex-direction:column-reverse;align-items:stretch}
+    .navrow .btn{width:100%}
+    .navrow .spacer{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg class="vault" width="52" height="52" viewBox="0 0 64 64" role="img" aria-label="InnerG Studios Vault logo">
+        <polygon points="32,3 58,17 58,47 32,61 6,47 6,17" fill="#0e2440" stroke="#c9a227" stroke-width="2"/>
+        <polygon points="32,11 50,21 50,43 32,53 14,43 14,21" fill="#14304f" stroke="#27684c" stroke-width="1.6"/>
+        <polygon points="32,19 43,25 43,39 32,45 21,39 21,25" fill="#1d4d38"/>
+        <polygon points="32,25 37.5,32 32,39 26.5,32" fill="#e8c34a"/>
+        <circle cx="32" cy="32" r="2.2" fill="#fdfaf1"/>
+      </svg>
+      <div>
+        <div class="brand-name">InnerG Studios</div>
+        <div class="brand-sub">iOS apps for wellness brands</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Your dream app, <span class="gold">made real.</span></h1>
+    <p>Have an app idea you have been carrying? <strong>InnerG Studios turns that dream into a real app in the App Store.</strong> It starts with one honest question below, then one tap at a time. It takes about two minutes. At the end you send your brief straight to the studio, and the studio replies to the contact you leave.</p>
+  </section>
+
+  <section class="journey" aria-label="How this works, start to finish">
+    <p class="journey-title">How it works</p>
+    <div class="journey-steps">
+      <div class="jstep"><span class="n">1</span><h3>You start here</h3><p>This is where every InnerG Studios build begins: your dream, in your own words.</p></div>
+      <div class="jstep"><span class="n">2</span><h3>You tap through</h3><p>Six short steps after that: kind of app, build path, features, brand, timeline, your details.</p></div>
+      <div class="jstep"><span class="n">3</span><h3>You send the brief</h3><p>Review everything, then send it straight to the studio in one tap. Nothing stops on this page.</p></div>
+      <div class="jstep"><span class="n">4</span><h3>The studio replies</h3><p>To the contact you leave: your tier fit, the written scope, and the deposit to get started.</p></div>
+    </div>
+  </section>
+
+  <main class="card" id="wizard" aria-live="polite">
+    <div class="progress-head">
+      <span class="progress-label" id="progressLabel">Step 1 of 8</span>
+      <span class="progress-count" id="progressCount">Your dream</span>
+    </div>
+    <div class="progress-track" id="progressTrack" aria-hidden="true">
+      <span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span>
+    </div>
+
+    <section class="panel" data-panel="0">
+      <p class="q-kicker">Dream to reality · Start here</p>
+      <h2>Do you have an app idea?</h2>
+      <p class="q-help">Every real app starts as a dream someone could not shake. If that is you, you are in the right place. InnerG Studios exists to bring that idea to life, step by step.</p>
+      <div class="dream-intro">
+        <p><strong>Your dream deserves a real path.</strong> You do not need it all figured out, and you do not need to know tech. You just need the idea and the desire to see it real. We handle the build. Start by telling us where your dream stands today.</p>
+      </div>
+      <div class="options" role="radiogroup" aria-label="Do you have an app idea">
+        <button type="button" class="opt" data-group="dream" data-value="Yes — I have a clear idea"><span class="mark">✓</span><span><span class="opt-title">Yes, I have a clear idea</span><span class="opt-desc">You can picture it: who it is for, what it does, how it helps people. Let us build it for real.</span></span></button>
+        <button type="button" class="opt" data-group="dream" data-value="Yes — it is still forming"><span class="mark">✓</span><span><span class="opt-title">Yes, it is still forming</span><span class="opt-desc">The vision is there, even if the details are still coming together. That is exactly where a good build starts.</span></span></button>
+        <button type="button" class="opt" data-group="dream" data-value="Not yet — I want an app for my business"><span class="mark">✓</span><span><span class="opt-title">Not yet, but I want an app for my business</span><span class="opt-desc">You know your business needs an app, and you want help shaping the right idea for it.</span></span></button>
+        <button type="button" class="opt" data-group="dream" data-value="I am curious what is possible"><span class="mark">✓</span><span><span class="opt-title">I am curious what is possible</span><span class="opt-desc">No idea locked in yet. You want to explore what an app could do for you before you decide.</span></span></button>
+      </div>
+      <div class="dream-write">
+        <label class="field"><span>What is the dream? <em>(in your own words)</em></span><textarea id="fDream" placeholder="Describe your app idea like you would tell a friend. Who is it for? What does it do? What changes when it exists? A few sentences is perfect."></textarea></label>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="1">
+      <p class="q-kicker">Question 1</p>
+      <h2>What kind of app do you want?</h2>
+      <p class="q-help">Pick the lane that fits your business today. You can tell us more at the end.</p>
+      <div class="options" role="radiogroup" aria-label="Kind of app">
+        <button type="button" class="opt" data-group="kind" data-value="Wellness"><span class="mark">✓</span><span><span class="opt-title">Wellness</span><span class="opt-desc">Coaching, fitness, healing, mindfulness — a practice or program your clients live in.</span></span></button>
+        <button type="button" class="opt" data-group="kind" data-value="Restaurant"><span class="mark">✓</span><span><span class="opt-title">Restaurant</span><span class="opt-desc">Menus, ordering, bookings, and loyalty for a food business.</span></span></button>
+        <button type="button" class="opt" data-group="kind" data-value="Something else"><span class="mark">✓</span><span><span class="opt-title">Something else</span><span class="opt-desc">A different kind of business or idea. Pick this and describe it in your own words at the end.</span></span></button>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="2">
+      <p class="q-kicker">Question 2</p>
+      <h2>How do you want to build it?</h2>
+      <p class="q-help">Two proven paths, or take your time deciding. The studio confirms the right fit in its reply either way.</p>
+      <div class="options" role="radiogroup" aria-label="Build path">
+        <button type="button" class="opt" data-group="path" data-value="Template Starter"><span class="mark">✓</span><span><span class="opt-title">Template Starter</span><span class="opt-desc">Start from a proven InnerG Studios template, shaped around your brand. The fastest way into the App Store.</span><span class="price">From $2,500</span></span></button>
+        <button type="button" class="opt" data-group="path" data-value="Custom MVP Build"><span class="mark">✓</span><span><span class="opt-title">Custom MVP Build</span><span class="opt-desc">Built from scratch around your idea: your features, your flow, your first real version.</span><span class="price">$10,000 – $25,000</span></span></button>
+        <button type="button" class="opt" data-group="path" data-value="Not sure yet"><span class="mark">✓</span><span><span class="opt-title">Not sure yet</span><span class="opt-desc">Completely fine. Answer the rest and the studio will recommend the tier that fits.</span></span></button>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="3">
+      <p class="q-kicker">Question 3</p>
+      <h2>What should it do?</h2>
+      <p class="q-help">Pick as many as apply. This is the heart of your brief, so tap everything your app needs.</p>
+      <div class="options two">
+        <button type="button" class="opt multi" data-group="features" data-value="Bookings" aria-pressed="false"><span class="mark">✓</span><span><span class="opt-title">Bookings</span><span class="opt-desc">Clients book sessions, tables, or appointments in the app.</span></span></button>
+        <button type="button" class="opt multi" data-group="features" data-value="Plans and progress" aria-pressed="false"><span class="mark">✓</span><span><span class="opt-title">Plans and progress</span><span class="opt-desc">Personal plans your clients follow, with progress they can see.</span></span></button>
+        <button type="button" class="opt multi" data-group="features" data-value="Check-ins" aria-pressed="false"><span class="mark">✓</span><span><span class="opt-title">Check-ins</span><span class="opt-desc">Daily or regular check-ins that keep people engaged and on track.</span></span></button>
+        <button type="button" class="opt multi" data-group="features" data-value="Shop or ordering" aria-pressed="false"><span class="mark">✓</span><span><span class="opt-title">Shop or ordering</span><span class="opt-desc">Sell products, food, or services right inside the app.</span></span></button>
+        <button type="button" class="opt multi" data-group="features" data-value="Messages" aria-pressed="false"><span class="mark">✓</span><span><span class="opt-title">Messages</span><span class="opt-desc">Direct messaging between you and your clients or customers.</span></span></button>
+        <button type="button" class="opt multi" data-group="features" data-value="Something else" aria-pressed="false"><span class="mark">✓</span><span><span class="opt-title">Something else</span><span class="opt-desc">A feature not listed here. Describe it in the notes at the end.</span></span></button>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="4">
+      <p class="q-kicker">Question 4</p>
+      <h2>Where is your brand right now?</h2>
+      <p class="q-help">Tap what you already have. Starting fresh is a real answer too — branding can be part of the build.</p>
+      <div class="options">
+        <button type="button" class="opt multi" data-group="brand" data-value="I have a logo" aria-pressed="false"><span class="mark">✓</span><span><span class="opt-title">I have a logo</span><span class="opt-desc">Your app will be built around the mark you already use.</span></span></button>
+        <button type="button" class="opt multi" data-group="brand" data-value="I have colors" aria-pressed="false"><span class="mark">✓</span><span><span class="opt-title">I have colors</span><span class="opt-desc">You have brand colors the app should carry.</span></span></button>
+        <button type="button" class="opt multi" data-group="brand" data-value="Starting fresh" aria-pressed="false"><span class="mark">✓</span><span><span class="opt-title">Starting fresh</span><span class="opt-desc">No logo or colors yet. The studio shapes the look with you.</span></span></button>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="5">
+      <p class="q-kicker">Question 5</p>
+      <h2>When do you want to launch?</h2>
+      <p class="q-help">No wrong answer. This just tells the studio how to pace its reply.</p>
+      <div class="options" role="radiogroup" aria-label="Launch timing">
+        <button type="button" class="opt" data-group="timing" data-value="As soon as possible"><span class="mark">✓</span><span><span class="opt-title">As soon as possible</span><span class="opt-desc">You are ready to move and want the fastest honest path to launch.</span></span></button>
+        <button type="button" class="opt" data-group="timing" data-value="In a few months"><span class="mark">✓</span><span><span class="opt-title">In a few months</span><span class="opt-desc">You have a season or a date in mind and want to build toward it.</span></span></button>
+        <button type="button" class="opt" data-group="timing" data-value="Just exploring"><span class="mark">✓</span><span><span class="opt-title">Just exploring</span><span class="opt-desc">You want to understand what your app would take before deciding.</span></span></button>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="6">
+      <p class="q-kicker">Question 6</p>
+      <h2>Your details — and where the reply goes</h2>
+      <p class="q-help">So the studio knows who the brief is from and exactly where to send the reply.</p>
+      <div class="fields">
+        <div class="row">
+          <label class="field"><span>Your name</span><input type="text" id="fName" autocomplete="name" placeholder="Your full name" /></label>
+          <label class="field"><span>Brand name <em>(if you have one)</em></span><input type="text" id="fBrand" autocomplete="organization" placeholder="Your business or brand" /></label>
+        </div>
+        <label class="field"><span>Best contact — the studio replies here</span><input type="text" id="fContact" placeholder="Email or phone — whichever you actually check" /></label>
+        <label class="field"><span>Backup contact <em>(optional, a second way to reach you)</em></span><input type="text" id="fBackup" placeholder="Instagram handle or a second email or number" /></label>
+        <div class="reply-note"><strong>This is your reply path.</strong> When you send your brief on the next step, it goes straight to InnerG Studios, and the reply comes back to the contact above. Double-check the spelling — if it is off, the reply cannot reach you.</div>
+        <label class="field"><span>Anything else? <em>(optional)</em></span><textarea id="fNotes" placeholder="Links, a feature you dreamed up, a deadline, a budget note — anything else that helps the studio see it clearly."></textarea></label>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="7">
+      <p class="q-kicker">Review &amp; send</p>
+      <h2>Your complete brief</h2>
+      <p class="q-help">Read it back. If anything is off, go back and change it — your answers update right here. Then send it to the studio below.</p>
+
+      <dl class="summary" id="summaryList"></dl>
+
+      <div class="send-panel" id="sendPanel">
+        <h3>Send your brief to InnerG Studios</h3>
+        <p>Tap send and your brief goes straight to the studio's inbox — <strong>it does not sit on this page.</strong> You will see a confirmation here only once it has actually been sent, and the reply comes back to the contact in your brief.</p>
+        <div class="send-actions">
+          <button type="button" class="btn btn-send-gold" id="emailSendBtn">Send my brief to the studio →</button>
+          <button type="button" class="btn btn-send-outline" id="copyBtn2">Copy my brief</button>
+          <button type="button" class="btn btn-send-outline" id="downloadBtn2">Download my brief</button>
+        </div>
+        <p class="send-note" id="sendNote" role="status"></p>
+        <p class="send-note" id="copyNote2">Copied — your full brief is ready to paste anywhere.</p>
+        <p style="margin-top:12px;font-size:.88rem">If sending does not go through on your connection, you can still <a id="mailtoFallback" href="mailto:chefashton411@gmail.com" style="color:var(--gold-2);font-weight:700">email the brief to the studio yourself</a> with everything already filled in, or send your copy or download to chefashton411@gmail.com. The reply still comes back to the contact in your brief.</p>
+      </div>
+
+      <div class="done-banner" id="doneBanner" role="status">
+        <h3>Your brief was sent ✓</h3>
+        <p id="replyEcho">It reached the studio — the loop is closed. Here is what happens from here:</p>
+        <ul class="sent-list">
+          <li><span class="tick">✓</span><span><strong>The studio reads your brief</strong> and checks it against both build paths.</span></li>
+          <li><span class="tick">✓</span><span><strong>You get a reply</strong> at the contact in your brief — your tier fit first.</span></li>
+          <li><span class="tick">✓</span><span><strong>Then the written scope and the deposit</strong> that starts your build, with every stage laid out.</span></li>
+        </ul>
+        <p style="margin-top:12px">Keep a copy for yourself while you wait:</p>
+        <div class="done-actions">
+          <button type="button" class="btn btn-cream" id="copyBtn">Copy my brief</button>
+          <button type="button" class="btn btn-outline-cream" id="downloadBtn">Download my brief</button>
+          <button type="button" class="btn btn-outline-cream" id="restartBtn">Start over</button>
+        </div>
+        <p id="copyNote" style="margin-top:12px;display:none">Copied — your full brief is ready to paste anywhere.</p>
+      </div>
+
+      <h3 style="margin:0 0 12px;font-size:1.15rem">What happens next</h3>
+      <div class="next-steps">
+        <div class="nstep"><span class="n">1</span><h3>The studio replies</h3><p>The studio replies to the contact in your brief and confirms which build path fits.</p></div>
+        <div class="nstep"><span class="n">2</span><h3>Written scope</h3><p>You get the scope in writing: what gets built, stage by stage, before any money moves.</p></div>
+        <div class="nstep"><span class="n">3</span><h3>Deposit</h3><p>The deposit that starts your build, with the rest laid out in the scope.</p></div>
+      </div>
+
+    </section>
+
+    <p class="err" id="errBox" role="alert"></p>
+
+    <div class="navrow">
+      <button type="button" class="btn btn-ghost" id="backBtn">← Back</button>
+      <span class="spacer" style="flex:1"></span>
+      <button type="button" class="btn btn-gold" id="nextBtn">Continue →</button>
+    </div>
+  </main>
+
+  <section class="info" aria-label="The two build paths">
+    <h2>Two ways in, one standard</h2>
+    <p class="lede">Every build starts from the brief above. These are the two paths the studio works from — if you are not sure which fits, say so in the brief and the reply will recommend one.</p>
+    <div class="path-grid">
+      <div class="path-card">
+        <h3>Template Starter</h3>
+        <p>Start from a proven InnerG Studios template, shaped around your brand, your content, and your clients. The fastest honest way into the App Store.</p>
+        <span class="p-price">From $2,500</span>
+      </div>
+      <div class="path-card">
+        <h3>Custom MVP Build</h3>
+        <p>Built from scratch around your idea: your features, your flow, your first real version, scoped in writing before the build begins.</p>
+        <span class="p-price">$10,000 – $25,000</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" aria-label="What every build includes">
+    <h2>What every build includes</h2>
+    <p class="lede">Whichever path you take, the wraparound is the same. Nothing is left hanging at any stage.</p>
+    <ul class="include-list">
+      <li><span class="tick">✓</span><span><h3>A reply you can count on</h3><p>Send a brief and the studio replies to your contact with your tier fit. No brief disappears into a void.</p></span></li>
+      <li><span class="tick">✓</span><span><h3>The scope in writing first</h3><p>What gets built, stage by stage, in writing — before a deposit is ever asked for.</p></span></li>
+      <li><span class="tick">✓</span><span><h3>Your brand, carried all the way</h3><p>Your logo and colors if you have them. Starting fresh? The look gets shaped with you as part of the build.</p></span></li>
+      <li><span class="tick">✓</span><span><h3>One clear next step at a time</h3><p>Brief, reply, scope, deposit, build. You always know where your app stands and what comes next.</p></span></li>
+    </ul>
+  </section>
+
+  <section class="info faq" aria-label="Questions people ask before they start">
+    <h2>Before you ask</h2>
+    <p class="lede">The questions that come up most, answered straight.</p>
+    <details>
+      <summary>How much does an app cost?</summary>
+      <p>Template Starter builds start at $2,500. Custom MVP builds run $10,000 to $25,000 depending on scope. Your brief's reply confirms which path fits and what your build would cost — the full scope is in writing before any deposit.</p>
+    </details>
+    <details>
+      <summary>I have an idea but it is not fully formed. Can I still start?</summary>
+      <p>Yes — that is what the first step is for. Pick “still forming,” describe the dream in your own words as best you can, and shaping it is part of the studio's work.</p>
+    </details>
+    <details>
+      <summary>I do not have a logo or brand colors yet.</summary>
+      <p>Start anyway. Tap “Starting fresh” in the brief and the studio shapes the look with you during the build.</p>
+    </details>
+    <details>
+      <summary>What happens after I send my brief?</summary>
+      <p>The studio reads it, checks it against both build paths, and replies to the contact in your brief with your tier fit. Then you get the written scope, and the deposit that starts your build.</p>
+    </details>
+    <details>
+      <summary>How do I reach the studio with a question first?</summary>
+      <p>Message <a href="https://www.instagram.com/iam.ashtonaaron/" target="_blank" rel="noopener">@iam.ashtonaaron on Instagram</a>, or email the studio at <a href="mailto:chefashton411@gmail.com">chefashton411@gmail.com</a>. Sent briefs go straight to that same inbox.</p>
+    </details>
+  </section>
+
+  <section class="cta-band" aria-label="Start your build">
+    <h2>Your idea deserves to live outside your head.</h2>
+    <p>Two minutes of tapping above, one send, and your dream has a real path: a reply, a written scope, and a build. Start at the top whenever you are ready.</p>
+    <button type="button" class="btn btn-cream" id="ctaTopBtn">Start my brief ↑</button>
+    <p style="margin:14px 0 0;font-size:.9rem">Questions first? <a href="https://www.instagram.com/iam.ashtonaaron/" target="_blank" rel="noopener">DM @iam.ashtonaaron on Instagram</a>.</p>
+  </section>
+
+  <footer>
+    <span class="foot-brand">InnerG Studios</span> — Start Your Build. Your dream app, made real.<br />
+    Briefs sent from this page go straight to the InnerG Studios inbox, and every reply goes to the contact in your brief.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var STEP_NAMES = ["Your dream","Kind of app","Build path","Features","Your brand","Launch timing","Your details","Review & send"];
+  var state = {
+    dream: "", dreamText: "",
+    kind: "", path: "", pathPrice: "",
+    features: [], brand: [], timing: "",
+    name: "", brandName: "", contact: "", backup: "", notes: ""
+  };
+  var current = 0, submitted = false, sending = false;
+  var STUDIO_EMAIL = "chefashton411@gmail.com";
+  var SEND_ENDPOINT = "https://formsubmit.co/ajax/chefashton411@gmail.com";
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+  var segs = Array.prototype.slice.call(document.querySelectorAll(".seg"));
+  var nextBtn = document.getElementById("nextBtn");
+  var backBtn = document.getElementById("backBtn");
+  var errBox = document.getElementById("errBox");
+  var label = document.getElementById("progressLabel");
+  var count = document.getElementById("progressCount");
+
+  function showError(msg){
+    if(!msg){ errBox.classList.remove("show"); errBox.textContent=""; return; }
+    errBox.textContent = msg; errBox.classList.add("show");
+  }
+
+  function render(){
+    panels.forEach(function(p,i){ p.classList.toggle("active", i===current); });
+    segs.forEach(function(s,i){
+      s.classList.toggle("done", i < current || submitted);
+      s.classList.toggle("now", i === current && !submitted);
+    });
+    label.textContent = submitted ? "Brief sent — reply on its way" : ("Step " + (current+1) + " of 8");
+    count.textContent = STEP_NAMES[current];
+    backBtn.disabled = current === 0 || sending;
+    nextBtn.disabled = false;
+    if(current === 7){
+      nextBtn.textContent = submitted ? "Sent ✓ — the studio replies next" : (sending ? "Sending your brief…" : "Send my brief →");
+      nextBtn.className = "btn btn-forest";
+      nextBtn.disabled = submitted || sending;
+      buildSummary();
+    } else if(current === 6){
+      nextBtn.textContent = "Review my brief →";
+      nextBtn.className = "btn btn-gold";
+    } else if(current === 0){
+      nextBtn.textContent = "Start building my dream →";
+      nextBtn.className = "btn btn-gold";
+    } else {
+      nextBtn.textContent = "Continue →";
+      nextBtn.className = "btn btn-gold";
+    }
+    showError("");
+    window.scrollTo({top: document.getElementById("wizard").offsetTop - 12, behavior:"smooth"});
+  }
+
+  function go(n){
+    current = Math.max(0, Math.min(7, n));
+    render();
+  }
+
+  function validate(step){
+    if(step === 0){
+      readDream();
+      if(!state.dream) return "Start with the dream — tap the answer that fits where your idea stands.";
+      if(!state.dreamText.trim()) return "Add a few words about the dream, in your own words, so the studio can see it.";
+    }
+    if(step === 1 && !state.kind) return "Pick one to continue — what kind of app is it?";
+    if(step === 2 && !state.path) return "Pick a build path, or choose “Not sure yet.”";
+    if(step === 3 && state.features.length === 0) return "Pick at least one thing your app should do.";
+    if(step === 4 && state.brand.length === 0) return "Tap what you have — or “Starting fresh.”";
+    if(step === 5 && !state.timing) return "Pick a launch timing to continue.";
+    if(step === 6){
+      readDetails();
+      if(!state.name.trim()) return "Add your name so the studio knows who the brief is from.";
+      if(!state.contact.trim()) return "Add your best contact — that is exactly where the studio's reply goes.";
+      var c = state.contact.trim();
+      if(c.indexOf("@") > -1 && c.indexOf("@") > 0){
+        var after = c.slice(c.indexOf("@") + 1);
+        if(after.indexOf(".") < 1) return "That email looks incomplete — double-check it so the reply can reach you.";
+      } else if(c.charAt(0) !== "@"){
+        var digits = c.replace(/[^0-9]/g, "");
+        if(digits.length < 7 && c.indexOf("@") === -1) return "That contact looks too short to reply to — add a full email or phone number.";
+      }
+    }
+    return "";
+  }
+
+  function readDream(){
+    var el = document.getElementById("fDream");
+    if(el) state.dreamText = el.value;
+  }
+  function readDetails(){
+    readDream();
+    state.name = document.getElementById("fName").value;
+    state.brandName = document.getElementById("fBrand").value;
+    state.contact = document.getElementById("fContact").value;
+    var b = document.getElementById("fBackup");
+    state.backup = b ? b.value : "";
+    state.notes = document.getElementById("fNotes").value;
+  }
+
+  document.querySelectorAll(".opt").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var group = btn.getAttribute("data-group");
+      var value = btn.getAttribute("data-value");
+      var isMulti = btn.classList.contains("multi");
+      if(!isMulti){
+        document.querySelectorAll('.opt[data-group="'+group+'"]').forEach(function(b){ b.classList.remove("selected"); });
+        btn.classList.add("selected");
+        if(group === "dream") state.dream = value;
+        if(group === "kind") state.kind = value;
+        if(group === "timing") state.timing = value;
+        if(group === "path"){
+          state.path = value;
+          state.pathPrice = value === "Template Starter" ? "From $2,500" : (value === "Custom MVP Build" ? "$10,000 – $25,000" : "");
+        }
+        showError("");
+        if(group === "dream"){
+          var dreamEl = document.getElementById("fDream");
+          if(dreamEl) dreamEl.focus();
+        } else {
+          setTimeout(function(){ var v = validate(current); if(!v) go(current+1); }, 260);
+        }
+      } else {
+        if(group === "brand" && value === "Starting fresh"){
+          state.brand = btn.classList.contains("selected") ? [] : ["Starting fresh"];
+          document.querySelectorAll('.opt[data-group="brand"]').forEach(function(b){
+            var on = state.brand.indexOf(b.getAttribute("data-value")) > -1;
+            b.classList.toggle("selected", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        } else if(group === "brand"){
+          state.brand = state.brand.filter(function(x){ return x !== "Starting fresh"; });
+          toggleMulti(state.brand, btn, value);
+          document.querySelectorAll('.opt[data-group="brand"]').forEach(function(b){
+            var on = state.brand.indexOf(b.getAttribute("data-value")) > -1;
+            b.classList.toggle("selected", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        } else {
+          toggleMulti(state.features, btn, value);
+        }
+        showError("");
+      }
+    });
+  });
+
+  function toggleMulti(arr, btn, value){
+    var i = arr.indexOf(value);
+    if(i > -1){ arr.splice(i,1); btn.classList.remove("selected"); btn.setAttribute("aria-pressed","false"); }
+    else { arr.push(value); btn.classList.add("selected"); btn.setAttribute("aria-pressed","true"); }
+  }
+
+  function setSendNote(msg){
+    var n = document.getElementById("sendNote");
+    if(!n) return;
+    n.textContent = msg || "";
+    n.classList.toggle("show", !!msg);
+  }
+
+  function updateMailto(){
+    var a = document.getElementById("mailtoFallback");
+    if(!a) return;
+    var subject = "Start Your Build brief — " + (state.name.trim() || "New brief");
+    a.href = "mailto:" + STUDIO_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(briefText());
+  }
+
+  function sendBrief(){
+    if(submitted || sending) return;
+    readDetails();
+    var missing = [];
+    if(!state.dream) missing.push("your dream answer");
+    if(!state.dreamText.trim()) missing.push("a few words about the dream");
+    if(!state.kind) missing.push("the kind of app");
+    if(!state.path) missing.push("a build path");
+    if(state.features.length === 0) missing.push("what the app should do");
+    if(!state.name.trim()) missing.push("your name");
+    if(!state.contact.trim()) missing.push("your contact");
+    if(missing.length){
+      showError("Before you send, go back and add " + missing.join(", ") + " — the studio needs the full brief to reply with your tier fit.");
+      setSendNote("");
+      return;
+    }
+    showError("");
+    sending = true;
+    render();
+    var sendBtn = document.getElementById("emailSendBtn");
+    if(sendBtn){ sendBtn.disabled = true; sendBtn.textContent = "Sending your brief…"; }
+    setSendNote("Sending your brief to the studio now…");
+
+    var contact = state.contact.trim();
+    var isEmail = contact.indexOf("@") > 0 && contact.slice(contact.indexOf("@") + 1).indexOf(".") > 0;
+    var payload = {
+      _subject: "New Start Your Build brief — " + state.name.trim(),
+      _template: "table",
+      _captcha: "false",
+      name: state.name.trim(),
+      message: briefText(),
+      "Do you have an app idea": state.dream || "Not answered",
+      "The dream, in their words": state.dreamText.trim() || "Not answered",
+      "Kind of app": state.kind || "Not answered",
+      "Build path": (state.path || "Not answered") + (state.pathPrice ? " (" + state.pathPrice + ")" : ""),
+      "What it should do": state.features.length ? state.features.join(", ") : "Not answered",
+      "Brand status": state.brand.length ? state.brand.join(", ") : "Not answered",
+      "Launch timing": state.timing || "Not answered",
+      "Brand name": state.brandName.trim() || "Not provided",
+      "Reply to (best contact)": contact,
+      "Backup contact": state.backup.trim() || "Not provided",
+      "Anything else": state.notes.trim() || "Nothing added"
+    };
+    if(isEmail){ payload.email = contact; payload._replyto = contact; }
+
+    function onSuccess(){
+      sending = false;
+      submitted = true;
+      setSendNote("");
+      var echo = document.getElementById("replyEcho");
+      if(echo) echo.textContent = "It reached the studio, " + (state.name.trim().split(" ")[0] || "friend") + " — the loop is closed. The studio's reply goes to " + contact + (state.backup.trim() ? " (backup: " + state.backup.trim() + ")" : "") + ". Here is what happens from here:";
+      document.getElementById("doneBanner").classList.add("show");
+      var sendBtn2 = document.getElementById("emailSendBtn");
+      if(sendBtn2){ sendBtn2.disabled = true; sendBtn2.textContent = "Brief sent ✓"; }
+      render();
+      var banner = document.getElementById("doneBanner");
+      if(banner) banner.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+    function onFailure(){
+      sending = false;
+      var sendBtn3 = document.getElementById("emailSendBtn");
+      if(sendBtn3){ sendBtn3.disabled = false; sendBtn3.textContent = "Try sending again →"; }
+      render();
+      updateMailto();
+      setSendNote("Sending did not go through just now. Nothing was lost — your brief is still right here. Try again, or use the “email the brief to the studio yourself” link below with everything already filled in, or send your copy or download to " + STUDIO_EMAIL + ".");
+      showError("Your brief was not sent yet. Use one of the backup options in the send box above so it still reaches the studio.");
+    }
+
+    if(!window.fetch){ onFailure(); return; }
+    fetch(SEND_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function(res){
+      if(!res.ok) throw new Error("send failed");
+      return res.json().catch(function(){ return {}; });
+    }).then(onSuccess).catch(onFailure);
+  }
+
+  nextBtn.addEventListener("click", function(){
+    if(current === 7){
+      sendBrief();
+      return;
+    }
+    var v = validate(current);
+    if(v){ showError(v); return; }
+    go(current + 1);
+  });
+
+  backBtn.addEventListener("click", function(){
+    if(current === 7 && submitted){
+      submitted = false;
+      document.getElementById("doneBanner").classList.remove("show");
+      var sb = document.getElementById("emailSendBtn");
+      if(sb){ sb.disabled = false; sb.textContent = "Send my brief to the studio →"; }
+    }
+    go(current - 1);
+  });
+
+  function row(labelText, valueHTML){
+    return '<div class="summary-row"><dt>' + labelText + '</dt><dd>' + valueHTML + '</dd></div>';
+  }
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function miss(){ return '<span class="missing">Not answered — go back to add it</span>'; }
+
+  function buildSummary(){
+    readDetails();
+    var html = "";
+    html += row("Your dream", state.dream ? esc(state.dream) : miss());
+    html += row("The dream, in your words", state.dreamText.trim() ? esc(state.dreamText.trim()) : miss());
+    html += row("Kind of app", state.kind ? esc(state.kind) : miss());
+    html += row("Build path", state.path ? esc(state.path) + (state.pathPrice ? " · " + esc(state.pathPrice) : "") : miss());
+    html += row("What it should do", state.features.length ? esc(state.features.join(", ")) : miss());
+    html += row("Your brand", state.brand.length ? esc(state.brand.join(", ")) : miss());
+    html += row("Launch timing", state.timing ? esc(state.timing) : miss());
+    html += row("Name", state.name.trim() ? esc(state.name.trim()) : miss());
+    html += row("Brand name", state.brandName.trim() ? esc(state.brandName.trim()) : '<span class="missing">Not provided</span>');
+    html += row("Studio replies to", state.contact.trim() ? esc(state.contact.trim()) : miss());
+    html += row("Backup contact", state.backup.trim() ? esc(state.backup.trim()) : '<span class="missing">Not provided</span>');
+    html += row("Anything else", state.notes.trim() ? esc(state.notes.trim()) : '<span class="missing">Nothing added</span>');
+    document.getElementById("summaryList").innerHTML = html;
+    updateMailto();
+  }
+
+  function briefText(){
+    readDetails();
+    var lines = [
+      "INNERG STUDIOS — START YOUR BUILD BRIEF",
+      "----------------------------------------",
+      "Do you have an app idea?: " + (state.dream || "Not answered"),
+      "The dream, in your words: " + (state.dreamText.trim() || "Not answered"),
+      "Kind of app: " + (state.kind || "Not answered"),
+      "Build path: " + (state.path || "Not answered") + (state.pathPrice ? " (" + state.pathPrice + ")" : ""),
+      "What it should do: " + (state.features.length ? state.features.join(", ") : "Not answered"),
+      "Your brand: " + (state.brand.length ? state.brand.join(", ") : "Not answered"),
+      "Launch timing: " + (state.timing || "Not answered"),
+      "Name: " + (state.name.trim() || "Not answered"),
+      "Brand name: " + (state.brandName.trim() || "Not provided"),
+      "Reply to (best contact): " + (state.contact.trim() || "Not answered"),
+      "Backup contact: " + (state.backup.trim() || "Not provided"),
+      "Anything else: " + (state.notes.trim() || "Nothing added")
+    ];
+    return lines.join("\n");
+  }
+
+  function copyBrief(done){
+    function finish(){ if(done) done(); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(briefText()).then(finish, function(){
+        legacyCopy(); finish();
+      });
+    } else { legacyCopy(); finish(); }
+  }
+  function legacyCopy(){
+    var ta = document.createElement("textarea");
+    ta.value = briefText(); document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta);
+  }
+  function downloadBrief(){
+    var blob = new Blob([briefText()], {type:"text/plain"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "innerg-studios-brief.txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 800);
+  }
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    copyBrief(function(){ document.getElementById("copyNote").style.display = "block"; });
+  });
+  document.getElementById("downloadBtn").addEventListener("click", downloadBrief);
+  document.getElementById("copyBtn2").addEventListener("click", function(){
+    copyBrief(function(){ document.getElementById("copyNote2").classList.add("show"); });
+  });
+  document.getElementById("downloadBtn2").addEventListener("click", function(){
+    downloadBrief();
+    var n = document.getElementById("copyNote2");
+    n.textContent = "Downloaded — your brief is saved as innerg-studios-brief.txt. You can email that file to chefashton411@gmail.com any time.";
+    n.classList.add("show");
+  });
+
+  document.getElementById("emailSendBtn").addEventListener("click", function(){
+    sendBrief();
+  });
+
+  document.getElementById("restartBtn").addEventListener("click", function(){ location.reload(); });
+
+  document.getElementById("ctaTopBtn").addEventListener("click", function(){
+    window.scrollTo({top: document.getElementById("wizard").offsetTop - 12, behavior:"smooth"});
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
