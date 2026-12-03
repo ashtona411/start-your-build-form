@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ashtona411.github.io/start-your-build-form/sitemap.xml
